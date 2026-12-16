@@ -25,7 +25,7 @@ function clamp(val: number, min: number, max: number): number {
 }
 
 function isInteractiveTarget(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
+  if (!(target instanceof Element)) return false;
   return Boolean(
     target.closest(
       'button, input, textarea, select, a, label, [draggable="true"], [data-no-pan="true"]'
@@ -266,7 +266,7 @@ export const CanvasViewport: React.FC<CanvasViewportProps> = ({
         backgroundSize: `${gridStep}px ${gridStep}px`,
         backgroundPosition: `${transform.x}px ${transform.y}px`,
       }}
-      className={`relative w-full h-full overflow-clip bg-[#F9FAFB] ${
+      className={`relative w-full h-full overflow-clip touch-none bg-[#F9FAFB] ${
         isPanning
           ? 'cursor-grabbing select-none'
           : handMode || spacePressed

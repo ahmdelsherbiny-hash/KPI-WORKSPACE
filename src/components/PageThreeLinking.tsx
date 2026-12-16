@@ -563,7 +563,7 @@ const PageThreeLinkingCanvas: React.FC<
     e: React.PointerEvent
   ) => {
     if (e.button !== 0) return;
-    if ((e.target as HTMLElement).closest('input, button[title*="Drag to"]')) {
+    if ((e.target as Element).closest('input, button[title*="Drag to"]')) {
       return;
     }
     e.stopPropagation();
@@ -720,7 +720,7 @@ const PageThreeLinkingCanvas: React.FC<
           style={{
             transform: `translate3d(${offsets.left.x}px, ${offsets.left.y}px, 0)`,
           }}
-          className={`relative surface-card flex flex-col overflow-visible transition-shadow ${
+          className={`relative surface-card flex flex-col overflow-visible select-none transition-shadow ${
             draggingCol?.col === 'left'
               ? 'z-30 ring-2 ring-blue-500 shadow-xl cursor-grabbing'
               : 'z-10'
@@ -744,9 +744,9 @@ const PageThreeLinkingCanvas: React.FC<
                     startImmediateColDrag('left', e.clientX, e.clientY);
                   }}
                   title="Drag to reposition container (or hold container ~1s)"
-                  className="p-1 -ml-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-grab active:cursor-grabbing"
+                  className="p-1 -ml-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-grab active:cursor-grabbing touch-none"
                 >
-                  <GripVertical className="w-3.5 h-3.5" />
+                  <GripVertical className="w-3.5 h-3.5 pointer-events-none" />
                 </button>
                 <span className="text-xs font-semibold text-slate-900">
                   Current KPIs
@@ -848,7 +848,7 @@ const PageThreeLinkingCanvas: React.FC<
           style={{
             transform: `translate3d(${offsets.mid.x}px, ${offsets.mid.y}px, 0)`,
           }}
-          className={`relative surface-card flex flex-col overflow-visible transition-shadow ${
+          className={`relative surface-card flex flex-col overflow-visible select-none transition-shadow ${
             draggingCol?.col === 'mid'
               ? 'z-30 ring-2 ring-blue-500 shadow-xl cursor-grabbing'
               : 'z-10'
@@ -871,9 +871,9 @@ const PageThreeLinkingCanvas: React.FC<
                     startImmediateColDrag('mid', e.clientX, e.clientY);
                   }}
                   title="Drag to reposition container (or hold container ~1s)"
-                  className="p-1 -ml-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-grab active:cursor-grabbing"
+                  className="p-1 -ml-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-grab active:cursor-grabbing touch-none"
                 >
-                  <GripVertical className="w-3.5 h-3.5" />
+                  <GripVertical className="w-3.5 h-3.5 pointer-events-none" />
                 </button>
                 <span className="text-xs font-semibold text-slate-900">
                   Data Inputs (Col A + P2)
@@ -903,7 +903,7 @@ const PageThreeLinkingCanvas: React.FC<
                 value={dataSearch}
                 onChange={(e) => setDataSearch(e.target.value)}
                 placeholder="Filter Data fields..."
-                className="w-full pl-8 pr-3 py-1 rounded-lg text-[11px] border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                className="w-full pl-8 pr-3 py-1 rounded-lg text-[11px] border border-slate-200 bg-white select-text focus:outline-none focus:ring-2 focus:ring-slate-900/10"
               />
             </div>
           </div>
@@ -1011,7 +1011,7 @@ const PageThreeLinkingCanvas: React.FC<
             const kpiId = e.dataTransfer.getData('text/kpi-id');
             if (kpiId) onDropSuggestedKpi(kpiId);
           }}
-          className={`relative surface-card flex flex-col overflow-visible transition-shadow ${
+          className={`relative surface-card flex flex-col overflow-visible select-none transition-shadow ${
             draggingCol?.col === 'right'
               ? 'z-30 ring-2 ring-blue-500 shadow-xl cursor-grabbing'
               : 'z-10'
@@ -1036,9 +1036,9 @@ const PageThreeLinkingCanvas: React.FC<
                     startImmediateColDrag('right', e.clientX, e.clientY);
                   }}
                   title="Drag to reposition container (or hold container ~1s)"
-                  className="p-1 -ml-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-emerald-100/70 cursor-grab active:cursor-grabbing"
+                  className="p-1 -ml-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-emerald-100/70 cursor-grab active:cursor-grabbing touch-none"
                 >
-                  <GripVertical className="w-3.5 h-3.5" />
+                  <GripVertical className="w-3.5 h-3.5 pointer-events-none" />
                 </button>
                 <span className="text-xs font-semibold text-slate-900">
                   New Selected KPIs
