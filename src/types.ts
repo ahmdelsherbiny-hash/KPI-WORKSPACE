@@ -6,7 +6,7 @@ export type KpiStatus = 'selected' | 'excluded' | 'neutral';
 
 export type ViewMode = 'columns' | 'split' | 'linking' | 'dashboard';
 
-export type DashboardTemplateId = 'cards' | 'early-warning';
+export type DashboardTemplateId = 'cards' | 'charts' | 'early-warning';
 
 export type DashboardCanvasSize =
   | 'template'

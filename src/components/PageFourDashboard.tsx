@@ -46,6 +46,33 @@ const DEFAULT_SIZES: Record<KpiType, { wPct: number; hPct: number }> = {
   'early warning': { wPct: 38, hPct: 22 },
 };
 
+const TEMPLATE_META: Record<
+  DashboardTemplateId,
+  { label: string; imagePath: string; aspectRatio: string }
+> = {
+  cards: {
+    label: 'Cards Template',
+    imagePath: 'templates/cards.png',
+    aspectRatio: '1333 / 745',
+  },
+  charts: {
+    label: 'Charts Template',
+    imagePath: 'templates/charts.png',
+    aspectRatio: '1327 / 731',
+  },
+  'early-warning': {
+    label: 'Early Warning Template',
+    imagePath: 'templates/early-warning.png',
+    aspectRatio: '1287 / 722',
+  },
+};
+
+const TEMPLATE_ORDER: DashboardTemplateId[] = [
+  'cards',
+  'charts',
+  'early-warning',
+];
+
 function clamp(val: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, val));
 }
@@ -76,9 +103,7 @@ export const PageFourDashboard: React.FC<PageFourDashboardProps> = ({
     DASHBOARD_SIZE_OPTIONS[0];
   const resolvedAspectRatio =
     activeSizeId === 'template'
-      ? activeTemplate === 'cards'
-        ? '1333 / 745'
-        : '1287 / 722'
+      ? TEMPLATE_META[activeTemplate].aspectRatio
       : sizeConfig.aspectRatio;
 
   // Long-press state for changing KPI type in the dock
@@ -561,30 +586,29 @@ export const PageFourDashboard: React.FC<PageFourDashboardProps> = ({
         <div className="surface-card px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <div className="flex p-1 rounded-xl bg-slate-100 border border-slate-200/70">
-              <button
-                type="button"
-                onClick={() => setActiveTemplate('cards')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${
-                  activeTemplate === 'cards'
-                    ? 'bg-white text-slate-900 shadow-2xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <Layers className="w-3.5 h-3.5" />
-                <span>Cards Template</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTemplate('early-warning')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${
-                  activeTemplate === 'early-warning'
-                    ? 'bg-white text-slate-900 shadow-2xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <AlertTriangle className="w-3.5 h-3.5" />
-                <span>Early Warning Template</span>
-              </button>
+              {TEMPLATE_ORDER.map((tplId) => {
+                const Icon =
+                  tplId === 'cards'
+                    ? Layers
+                    : tplId === 'charts'
+                    ? BarChart3
+                    : AlertTriangle;
+                return (
+                  <button
+                    key={tplId}
+                    type="button"
+                    onClick={() => setActiveTemplate(tplId)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all ${
+                      activeTemplate === tplId
+                        ? 'bg-white text-slate-900 shadow-2xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    <span>{TEMPLATE_META[tplId].label}</span>
+                  </button>
+                );
+              })}
             </div>
 
             <span className="text-xs text-slate-500">
@@ -691,11 +715,7 @@ export const PageFourDashboard: React.FC<PageFourDashboardProps> = ({
           >
             {/* Ghost Reference Template Image */}
             <img
-              src={
-                activeTemplate === 'cards'
-                  ? `${import.meta.env.BASE_URL}templates/cards.png`
-                  : `${import.meta.env.BASE_URL}templates/early-warning.png`
-              }
+              src={`${import.meta.env.BASE_URL}${TEMPLATE_META[activeTemplate].imagePath}`}
               alt="Current Dashboard Slot Reference"
               draggable={false}
               style={{ opacity: templateOpacity }}
